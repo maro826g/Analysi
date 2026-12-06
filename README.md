@@ -6,9 +6,6 @@
 **Analysi** is an isolated, multi-stage purple-team lab built on VMware Workstation (`VMnet2`) to simulate realistic web attacks against **DVHRA** (Spring Boot), enforce Web Application Firewall (WAF) controls with **Nginx + ModSecurity (OWASP CRS)**, centralize telemetry in **Wazuh SIEM**, and automate triage and case creation via **Shuffle SOAR** and **DFIR-IRIS**.
 
 ## Architecture
-![Lab Architecture](docs/architecture.png)
-
-- **Editable Diagram:** [`docs/architecture.drawio`](docs/architecture.drawio)
 
 ## Lab Setup
 | Host / Component | Role | VMnet2 IP (`192.168.50.0/24`) | Status |
