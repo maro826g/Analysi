@@ -1,6 +1,6 @@
 ﻿# Analysi — Purple Team Detection & Automated Incident Response Lab
 
-> **Target Application:** [DVHRA (Damn Vulnerable HR App)](https://github.com/maro826g/dvhra)
+> **Target Application:** [DVHRA (Damn Vulnerable HR App)]([https://github.com/maro826g/dvhra](https://github.com/maro826g/damn-vuln-app))
 
 ## Overview
 **Analysi** is an isolated, multi-stage purple-team lab built on VMware Workstation (`VMnet2`) to simulate realistic web attacks against **DVHRA** (Spring Boot), enforce Web Application Firewall (WAF) controls with **Nginx + ModSecurity (OWASP CRS)**, centralize telemetry in **Wazuh SIEM**, and automate triage and case creation via **Shuffle SOAR** and **DFIR-IRIS**.
