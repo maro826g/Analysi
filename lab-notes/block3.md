@@ -15,6 +15,6 @@ Deploy the Wazuh SIEM stack (`v4.14.11`) on `Wazuh_Manager` (`192.168.50.30`), e
 - **Baseline Noise Identification:** Confirmed direct IP requests to `http://192.168.50.20` log OWASP CRS `920350` (*Host header is a numeric IP address*) warnings in `modsec_audit.log`, queued for Level 0 suppression in Block 4.
 
 ## Evidence
-- `evidence/block3-active-agent.png`
-- `evidence/block3-archives-json.png`
-- `evidence/block3-logtest-baseline.png`
+- [Active Agent Status in Wazuh Dashboard](../evidence/block3-active-agent.png)
+- [Real-Time ModSecurity JSON Ingestion](../evidence/block3-archives-json.png)
+- [Baseline `wazuh-logtest` Evaluation](../evidence/block3-logtest-baseline.png)
