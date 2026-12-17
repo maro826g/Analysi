@@ -1,0 +1,28 @@
+<ossec_config>
+  <!-- Configured at install via WAZUH_MANAGER & WAZUH_AGENT_NAME -->
+  <client>
+    <server>
+      <address>192.168.50.30</address>
+      <port>1514</port>
+      <protocol>tcp</protocol>
+    </server>
+    <crypto_method>aes</crypto_method>
+    <enrollment>
+      <enabled>yes</enabled>
+      <agent_name>target_ubuntu</agent_name>
+    </enrollment>
+  </client>
+
+  <!-- Ready for Block 4 firewall-drop execution -->
+  <active-response>
+    <disabled>no</disabled>
+    <ca_store>etc/wpk_root.pem</ca_store>
+    <ca_verification>yes</ca_verification>
+  </active-response>
+
+  <!-- Custom ModSecurity JSON ingestion (added in Block 3) -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/modsec_audit.log</location>
+  </localfile>
+</ossec_config>
