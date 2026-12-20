@@ -1,0 +1,78 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
+
+<group name="local,modsecurity,">
+
+  <!-- ===== PHASE A: WAF events ===== -->
+  <rule id="100500" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="transaction.producer.modsecurity" type="pcre2">ModSecurity</field>
+    <description>ModSecurity audit event (base rule, no alert).</description>
+  </rule>
+
+  <rule id="100505" level="7">
+    <if_sid>100500</if_sid>
+    <field name="transaction.messages" type="pcre2">ruleId\W+949110</field>
+    <description>Web attack detected by ModSecurity (OWASP CRS anomaly threshold exceeded).</description>
+    <mitre><id>T1190</id></mitre>
+    <group>web_attack,modsec_attack,</group>
+  </rule>
+
+  <rule id="100510" level="7">
+    <if_sid>100505</if_sid>
+    <field name="transaction.messages" type="pcre2">ruleId\W+942\d{3}</field>
+    <description>ModSecurity detected SQL injection (CRS 942xxx).</description>
+    <mitre><id>T1190</id></mitre>
+    <group>web_attack,modsec_attack,sqli,</group>
+  </rule>
+
+  <rule id="100511" level="7">
+    <if_sid>100505</if_sid>
+    <field name="transaction.messages" type="pcre2">ruleId\W+941\d{3}</field>
+    <description>ModSecurity detected XSS (CRS 941xxx).</description>
+    <mitre><id>T1190</id></mitre>
+    <group>web_attack,modsec_attack,xss,</group>
+  </rule>
+
+  <rule id="100512" level="7">
+    <if_sid>100505</if_sid>
+    <field name="transaction.messages" type="pcre2">ruleId\W+931\d{3}</field>
+    <description>ModSecurity detected RFI/SSRF (CRS 931xxx).</description>
+    <mitre><id>T1190</id></mitre>
+    <group>web_attack,modsec_attack,ssrf,</group>
+  </rule>
+
+  <rule id="100501" level="6">
+    <if_sid>100500</if_sid>
+    <field name="transaction.response.http_code">^403$</field>
+    <description>HTTP 403 Forbidden from DVHRA (application access denial, not a CRS block).</description>
+    <group>modsec_403,</group>
+  </rule>
+
+  <!-- ===== Burst rule: any mix of tagged attacks from one IP ===== -->
+  <rule id="100502" level="12" frequency="3" timeframe="30">
+    <if_matched_group>modsec_attack</if_matched_group>
+    <same_source_ip />
+    <description>Repeated web attacks from the same IP (3+ in 30 seconds).</description>
+    <mitre><id>T1190</id></mitre>
+    <group>web_attack,modsec_burst,</group>
+  </rule>
+
+</group>
