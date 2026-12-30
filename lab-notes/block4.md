@@ -63,14 +63,10 @@ After Block 3, ModSecurity events reached Wazuh but never became alerts: they fe
 
 ## Evidence
 - [Decoder: `srcip` in `wazuh-logtest` Phase 2](../evidence/block4-logtest-srcip.png)
-- [Rule `100510` matched in `wazuh-logtest` Phase 3](../evidence/block4-logtest-rule-100510.png)
+- [Rule `100510` matched in `wazuh-logtest` Phase 3](../evidence/block4-logtest-rule-100510.jpg.png)
 - [Dashboard alerts from the Windows browser burst](../evidence/block4-dashboard-windows-burst.png)
 - [Kali `curl` suite output](../evidence/block4-kali-curl-suite.png)
 - [Scanner alert `100505` (CRS 913, `sqlmap` user agent)](../evidence/block4-scanner-100505.png)
-- [SSRF alert `100512` (CRS 931)](../evidence/block4-ssrf-100512.png)
 - [Active Response test: `403` x4 then timeout](../evidence/block4-ar-kali-curl.png)
 - [`iptables` DROP on the target](../evidence/block4-iptables-drop.png)
 - [`iptables` after the automatic unban](../evidence/block4-iptables-unban.png)
-- [Active Response log, `add` and `delete` lines](../evidence/block4-active-responses-log.png)
-- [Dashboard block and unblock alerts, `rule.id: (651 OR 652)`](../evidence/block4-dashboard-651-652.png)
-- [Allowlisted Windows host stays reachable during a burst](../evidence/block4-windows-allowlist.png)
